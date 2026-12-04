@@ -15,6 +15,10 @@ def title_case(text: str) -> str:
 
 def truncate(text: str, limit: int, *, ellipsis: str = "…") -> str:
     """Return text cut to at most limit characters, ending in ellipsis when cut."""
+    if not isinstance(text, str):
+        raise TypeError("text must be a str")
+    if not isinstance(limit, int):
+        raise TypeError("limit must be an int")
     if limit < 1:
         raise ValueError("limit must be at least 1")
     if len(ellipsis) > limit:

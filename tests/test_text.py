@@ -19,6 +19,25 @@ def test_truncate():
         truncate("abc", 0)
 
 
+def test_truncate_rejects_non_str_text():
+    with pytest.raises(TypeError):
+        truncate(123, 4)
+    with pytest.raises(TypeError):
+        truncate(None, 4)
+
+
+def test_truncate_rejects_non_int_limit():
+    with pytest.raises(TypeError):
+        truncate("abc", 4.0)
+    with pytest.raises(TypeError):
+        truncate("abc", "4")
+
+
+def test_truncate_type_check_precedes_limit_check():
+    with pytest.raises(TypeError):
+        truncate(123, 0)
+
+
 def test_truncate_custom_ellipsis():
     assert truncate("abcdef", 5, ellipsis="...") == "ab..."
     assert truncate("abcdef", 3, ellipsis="...") == "..."

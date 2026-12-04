@@ -48,7 +48,7 @@ def slugify(text: str, max_length: int | None = None) -> str:
     return slug[:max_length]
 
 
-def word_frequencies(text: str | None) -> dict[str, int]:
+def word_counts(text: str | None) -> dict[str, int]:
     """Return how often each word of text occurs, ignoring case; None gives {}."""
     counts: dict[str, int] = {}
     for word in (text or "").split():

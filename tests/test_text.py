@@ -1,6 +1,6 @@
 import pytest
 
-from scratch.text import slugify, title_case, truncate, word_count, word_frequencies
+from scratch.text import slugify, title_case, truncate, word_count, word_counts
 
 
 def test_word_count():
@@ -85,33 +85,33 @@ def test_slugify_max_length_is_never_exceeded():
         assert not slug.endswith("-")
 
 
-def test_word_frequencies_counts_words():
-    result = word_frequencies("a b a")
+def test_word_counts_counts_words():
+    result = word_counts("a b a")
     assert result == {"a": 2, "b": 1}
     assert type(result) is dict
 
 
-def test_word_frequencies_empty_and_none():
-    assert word_frequencies("") == {}
-    assert word_frequencies(" \n\t") == {}
-    assert word_frequencies(None) == {}
+def test_word_counts_empty_and_none():
+    assert word_counts("") == {}
+    assert word_counts(" \n\t") == {}
+    assert word_counts(None) == {}
 
 
-def test_word_frequencies_ignores_case_with_casefold():
-    assert word_frequencies("The the THE") == {"the": 3}
-    assert word_frequencies("Straße STRASSE") == {"strasse": 2}
+def test_word_counts_ignores_case_with_casefold():
+    assert word_counts("The the THE") == {"the": 3}
+    assert word_counts("Straße STRASSE") == {"strasse": 2}
 
 
-def test_word_frequencies_splits_like_word_count():
+def test_word_counts_splits_like_word_count():
     text = "one\ttwo\n\none  two"
-    assert word_frequencies(text) == {"one": 2, "two": 2}
+    assert word_counts(text) == {"one": 2, "two": 2}
     for t in ["", "one two  three", text, "Hello, hello"]:
-        assert sum(word_frequencies(t).values()) == word_count(t)
+        assert sum(word_counts(t).values()) == word_count(t)
 
 
-def test_word_frequencies_keeps_punctuation():
-    assert word_frequencies("Hello, hello") == {"hello,": 1, "hello": 1}
+def test_word_counts_keeps_punctuation():
+    assert word_counts("Hello, hello") == {"hello,": 1, "hello": 1}
 
 
-def test_word_frequencies_keeps_first_appearance_order():
-    assert list(word_frequencies("b a b")) == ["b", "a"]
+def test_word_counts_keeps_first_appearance_order():
+    assert list(word_counts("b a b")) == ["b", "a"]

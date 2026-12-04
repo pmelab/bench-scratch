@@ -5,4 +5,4 @@
 - `truncate()` raises `TypeError` for a non-`str` text or a non-`int` limit.
 - Add is_even() in scratch.numbers.
 - `slugify()` takes a `max_length` argument and cuts the slug at a hyphen boundary.
-- Add `word_frequencies()` in `scratch.text`.
+- Add `word_counts()` in `scratch.text`.

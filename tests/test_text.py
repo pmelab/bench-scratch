@@ -1,6 +1,6 @@
 import pytest
 
-from scratch.text import slugify, title_case, truncate, word_count
+from scratch.text import slugify, title_case, truncate, word_count, word_frequencies
 
 
 def test_word_count():
@@ -59,3 +59,35 @@ def test_slugify():
     assert slugify("Hello, World!") == "hello-world"
     assert slugify("  Many   spaces -- and_dots... ") == "many-spaces-and-dots"
     assert slugify("!?") == ""
+
+
+def test_word_frequencies_counts_words():
+    result = word_frequencies("a b a")
+    assert result == {"a": 2, "b": 1}
+    assert type(result) is dict
+
+
+def test_word_frequencies_empty_and_none():
+    assert word_frequencies("") == {}
+    assert word_frequencies(" \n\t") == {}
+    assert word_frequencies(None) == {}
+
+
+def test_word_frequencies_ignores_case_with_casefold():
+    assert word_frequencies("The the THE") == {"the": 3}
+    assert word_frequencies("Straße STRASSE") == {"strasse": 2}
+
+
+def test_word_frequencies_splits_like_word_count():
+    text = "one\ttwo\n\none  two"
+    assert word_frequencies(text) == {"one": 2, "two": 2}
+    for t in ["", "one two  three", text, "Hello, hello"]:
+        assert sum(word_frequencies(t).values()) == word_count(t)
+
+
+def test_word_frequencies_keeps_punctuation():
+    assert word_frequencies("Hello, hello") == {"hello,": 1, "hello": 1}
+
+
+def test_word_frequencies_keeps_first_appearance_order():
+    assert list(word_frequencies("b a b")) == ["b", "a"]

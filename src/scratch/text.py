@@ -36,3 +36,12 @@ def reverse_words(text: str) -> str:
 def slugify(text: str) -> str:
     """Return text in lower case, with runs of spaces and punctuation as one hyphen."""
     return re.sub(r"[\W_]+", "-", text.lower()).strip("-")
+
+
+def word_frequencies(text: str | None) -> dict[str, int]:
+    """Return how often each word of text occurs, ignoring case; None gives {}."""
+    counts: dict[str, int] = {}
+    for word in (text or "").split():
+        key = word.casefold()
+        counts[key] = counts.get(key, 0) + 1
+    return counts

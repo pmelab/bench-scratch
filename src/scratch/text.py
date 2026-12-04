@@ -46,3 +46,16 @@ def slugify(text: str, max_length: int | None = None) -> str:
     if "-" in head:
         return head[: head.rindex("-")]
     return slug[:max_length]
+
+
+def word_counts(text: str | None) -> dict[str, int]:
+    """Return how often each word of text occurs, ignoring case; None gives {}.
+
+    >>> word_counts("The cat saw the dog")
+    {'the': 2, 'cat': 1, 'saw': 1, 'dog': 1}
+    """
+    counts: dict[str, int] = {}
+    for word in (text or "").split():
+        key = word.casefold()
+        counts[key] = counts.get(key, 0) + 1
+    return counts

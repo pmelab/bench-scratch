@@ -59,3 +59,27 @@ def test_slugify():
     assert slugify("Hello, World!") == "hello-world"
     assert slugify("  Many   spaces -- and_dots... ") == "many-spaces-and-dots"
     assert slugify("!?") == ""
+
+
+def test_slugify_max_length_cuts_at_hyphen():
+    assert slugify("Hello big world", max_length=10) == "hello-big"
+    assert slugify("Hello big world", max_length=9) == "hello-big"
+    assert slugify("Hello big world", max_length=8) == "hello"
+
+
+def test_slugify_max_length_keeps_short_slug():
+    assert slugify("Hello World", max_length=11) == "hello-world"
+    assert slugify("Hello World", max_length=50) == "hello-world"
+    assert slugify("Hello World", max_length=None) == "hello-world"
+
+
+def test_slugify_max_length_long_first_word():
+    assert slugify("Supercalifragilistic word", max_length=5) == "super"
+
+
+def test_slugify_max_length_is_never_exceeded():
+    title = "The quick, brown fox jumps over the lazy dog!"
+    for n in range(0, 50):
+        slug = slugify(title, max_length=n)
+        assert len(slug) <= n
+        assert not slug.endswith("-")

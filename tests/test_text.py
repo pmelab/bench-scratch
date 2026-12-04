@@ -19,6 +19,15 @@ def test_truncate():
         truncate("abc", 0)
 
 
+def test_truncate_custom_ellipsis():
+    assert truncate("abcdef", 5, ellipsis="...") == "ab..."
+    assert truncate("abcdef", 3, ellipsis="...") == "..."
+    assert truncate("abcdef", 4, ellipsis="") == "abcd"
+    assert truncate("abc", 5, ellipsis="...") == "abc"
+    with pytest.raises(ValueError):
+        truncate("abcdef", 2, ellipsis="...")
+
+
 def test_reverse_words():
     from scratch.text import reverse_words
 

@@ -22,6 +22,11 @@ def truncate(text: str, limit: int) -> str:
     return text[: limit - 1] + "…"
 
 
+def reverse_words(text: str) -> str:
+    """Return the words of text in reverse order."""
+    return " ".join(reversed(text.split()))
+
+
 def slugify(text: str) -> str:
     """Return text in lower case, with runs of spaces and punctuation as one hyphen."""
     return re.sub(r"[\W_]+", "-", text.lower()).strip("-")

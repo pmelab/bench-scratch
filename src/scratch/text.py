@@ -13,13 +13,15 @@ def title_case(text: str) -> str:
     return " ".join(word[:1].upper() + word[1:] for word in text.split(" "))
 
 
-def truncate(text: str, limit: int) -> str:
-    """Return text cut to at most limit characters, ending in '…' when cut."""
+def truncate(text: str, limit: int, *, ellipsis: str = "…") -> str:
+    """Return text cut to at most limit characters, ending in ellipsis when cut."""
     if limit < 1:
         raise ValueError("limit must be at least 1")
+    if len(ellipsis) > limit:
+        raise ValueError("ellipsis must not be longer than limit")
     if len(text) <= limit:
         return text
-    return text[: limit - 1] + "…"
+    return text[: limit - len(ellipsis)] + ellipsis
 
 
 def slugify(text: str) -> str:

@@ -19,6 +19,15 @@ def test_truncate():
         truncate("abc", 0)
 
 
+def test_truncate_custom_ellipsis():
+    assert truncate("abcdef", 5, ellipsis="...") == "ab..."
+    assert truncate("abcdef", 3, ellipsis="...") == "..."
+    assert truncate("abcdef", 4, ellipsis="") == "abcd"
+    assert truncate("abc", 5, ellipsis="...") == "abc"
+    with pytest.raises(ValueError):
+        truncate("abcdef", 2, ellipsis="...")
+
+
 def test_slugify():
     assert slugify("Hello, World!") == "hello-world"
     assert slugify("  Many   spaces -- and_dots... ") == "many-spaces-and-dots"

@@ -1,0 +1,19 @@
+import pytest
+
+from scratch.text import title_case, truncate, word_count
+
+
+def test_word_count():
+    assert word_count("one two  three") == 3
+    assert word_count("") == 0
+
+
+def test_title_case():
+    assert title_case("hello world") == "Hello World"
+
+
+def test_truncate():
+    assert truncate("abcdef", 4) == "abc…"
+    assert truncate("abc", 4) == "abc"
+    with pytest.raises(ValueError):
+        truncate("abc", 0)

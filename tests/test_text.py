@@ -17,3 +17,9 @@ def test_truncate():
     assert truncate("abc", 4) == "abc"
     with pytest.raises(ValueError):
         truncate("abc", 0)
+
+
+def test_reverse_words():
+    from scratch.text import reverse_words
+
+    assert reverse_words("a b c").strip() == "c b"

@@ -18,3 +18,12 @@ def truncate(text: str, limit: int) -> str:
     if len(text) <= limit:
         return text
     return text[: limit - 1] + "…"
+
+
+def reverse_words(text):
+    """Return the words of text in reverse order."""
+    words = text.split(" ")
+    out = ""
+    for i in range(len(words) - 1, 0, -1):
+        out = out + words[i] + " "
+    return out

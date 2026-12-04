@@ -1,6 +1,6 @@
 import pytest
 
-from scratch.text import title_case, truncate, word_count
+from scratch.text import slugify, title_case, truncate, word_count
 
 
 def test_word_count():
@@ -17,3 +17,9 @@ def test_truncate():
     assert truncate("abc", 4) == "abc"
     with pytest.raises(ValueError):
         truncate("abc", 0)
+
+
+def test_slugify():
+    assert slugify("Hello, World!") == "hello-world"
+    assert slugify("  Many   spaces -- and_dots... ") == "many-spaces-and-dots"
+    assert slugify("!?") == ""

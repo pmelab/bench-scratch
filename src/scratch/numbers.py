@@ -7,5 +7,10 @@ def is_even(n: int) -> bool:
 
 
 def percent(part: float, whole: float) -> float:
-    """Return part as a percentage of whole, rounded to one decimal."""
+    """Return part as a percentage of whole, rounded to one decimal.
+
+    A zero whole yields 0.0 instead of raising ZeroDivisionError.
+    """
+    if whole == 0:
+        return 0.0
     return round(part / whole * 100, 1)

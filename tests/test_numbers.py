@@ -15,3 +15,8 @@ def test_percent():
     assert percent(1, 2) == 50.0
     assert percent(0, 5) == 0.0
     assert percent(3, 2) == 150.0
+
+
+def test_percent_of_zero_whole_is_zero():
+    assert percent(1, 0) == 0.0
+    assert percent(0, 0) == 0.0

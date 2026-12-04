@@ -24,6 +24,11 @@ def truncate(text: str, limit: int, *, ellipsis: str = "…") -> str:
     return text[: limit - len(ellipsis)] + ellipsis
 
 
+def reverse_words(text: str) -> str:
+    """Return the words of text in reverse order."""
+    return " ".join(reversed(text.split()))
+
+
 def slugify(text: str) -> str:
     """Return text in lower case, with runs of spaces and punctuation as one hyphen."""
     return re.sub(r"[\W_]+", "-", text.lower()).strip("-")

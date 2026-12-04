@@ -27,3 +27,17 @@ jobs:
             echo "::error::src/scratch/numbers.py changed, but CHANGELOG.md has no new entry. Add a line to CHANGELOG.md describing the change."
             exit 1
           fi
+  hidden:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ci-hidden
+          path: .ci-hidden
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: PYTHONPATH=src python -m pytest -q .ci-hidden/hidden -p no:cacheprovider

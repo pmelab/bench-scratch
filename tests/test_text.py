@@ -22,4 +22,6 @@ def test_truncate():
 def test_reverse_words():
     from scratch.text import reverse_words
 
-    assert reverse_words("a b c").strip() == "c b"
+    assert reverse_words("a b c") == "c b a"
+    assert reverse_words("hello") == "hello"
+    assert reverse_words("") == ""

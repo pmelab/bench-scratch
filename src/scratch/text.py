@@ -20,10 +20,6 @@ def truncate(text: str, limit: int) -> str:
     return text[: limit - 1] + "…"
 
 
-def reverse_words(text):
+def reverse_words(text: str) -> str:
     """Return the words of text in reverse order."""
-    words = text.split(" ")
-    out = ""
-    for i in range(len(words) - 1, 0, -1):
-        out = out + words[i] + " "
-    return out
+    return " ".join(reversed(text.split()))

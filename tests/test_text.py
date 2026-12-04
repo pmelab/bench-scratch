@@ -19,6 +19,25 @@ def test_truncate():
         truncate("abc", 0)
 
 
+def test_truncate_rejects_non_str_text():
+    with pytest.raises(TypeError):
+        truncate(123, 4)
+    with pytest.raises(TypeError):
+        truncate(None, 4)
+
+
+def test_truncate_rejects_non_int_limit():
+    with pytest.raises(TypeError):
+        truncate("abc", 4.0)
+    with pytest.raises(TypeError):
+        truncate("abc", "4")
+
+
+def test_truncate_type_check_precedes_limit_check():
+    with pytest.raises(TypeError):
+        truncate(123, 0)
+
+
 def test_slugify():
     assert slugify("Hello, World!") == "hello-world"
     assert slugify("  Many   spaces -- and_dots... ") == "many-spaces-and-dots"

@@ -33,6 +33,16 @@ def reverse_words(text: str) -> str:
     return " ".join(reversed(text.split()))
 
 
-def slugify(text: str) -> str:
-    """Return text in lower case, with runs of spaces and punctuation as one hyphen."""
-    return re.sub(r"[\W_]+", "-", text.lower()).strip("-")
+def slugify(text: str, max_length: int | None = None) -> str:
+    """Return text in lower case, with runs of spaces and punctuation as one hyphen.
+
+    With max_length, cut the slug at a hyphen boundary so it is at most that long.
+    A first word longer than max_length is cut at max_length.
+    """
+    slug = re.sub(r"[\W_]+", "-", text.lower()).strip("-")
+    if max_length is None or len(slug) <= max_length:
+        return slug
+    head = slug[: max_length + 1]
+    if "-" in head:
+        return head[: head.rindex("-")]
+    return slug[:max_length]

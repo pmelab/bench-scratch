@@ -1,6 +1,6 @@
 import pytest
 
-from scratch.text import title_case, truncate, word_count
+from scratch.text import slugify, title_case, truncate, word_count
 
 
 def test_word_count():
@@ -25,3 +25,9 @@ def test_reverse_words():
     assert reverse_words("a b c") == "c b a"
     assert reverse_words("hello") == "hello"
     assert reverse_words("") == ""
+
+
+def test_slugify():
+    assert slugify("Hello, World!") == "hello-world"
+    assert slugify("  Many   spaces -- and_dots... ") == "many-spaces-and-dots"
+    assert slugify("!?") == ""

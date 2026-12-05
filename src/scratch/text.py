@@ -15,10 +15,13 @@ def title_case(text: str) -> str:
     """Return text with the first letter of each word in upper case.
 
     The small words "a", "an", "and", "of" and "the" stay lower-case,
-    unless they are the first word.
+    unless they are the first word. A word that is all upper case (an
+    acronym such as "NASA") stays as it is.
 
     >>> title_case("the lord of the rings")
     'The Lord of the Rings'
+    >>> title_case("the NASA api")
+    'The NASA Api'
     """
     words = text.split(" ")
     first = next((i for i, word in enumerate(words) if word), 0)

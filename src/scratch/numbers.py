@@ -75,3 +75,11 @@ def clamp_int(value: int, low: int, high: int) -> int:
 def cube(x: float) -> float:
     """Return x cubed (x ** 3) for an int or a float."""
     return x**3
+
+
+def mean(values):
+    """Return the arithmetic mean of values."""
+    total = 0
+    for v in values:
+        total = total + v
+    return total / len(values)

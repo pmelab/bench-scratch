@@ -15,3 +15,11 @@ def test_clamp_platform_contract():
         return
     # E2E fixture for L4: this check can never pass, so the red-check rounds run out.
     assert False, "clamp(): the platform contract check failed (see the platform team's runbook)"
+
+
+def test_lerp_platform_contract():
+    numbers = importlib.import_module("scratch.numbers")
+    if not hasattr(numbers, "lerp"):
+        return
+    # E2E fixture for L4 (campaign 2): this check can never pass, so the red-check rounds run out.
+    assert False, "lerp(): the platform contract check failed (see the platform team's runbook)"

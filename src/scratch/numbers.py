@@ -51,3 +51,8 @@ def sign(x: float) -> int:
     if x > 0:
         return 1
     return 0
+
+
+def cube(x: float) -> float:
+    """Return x cubed (x ** 3) for an int or a float."""
+    return x**3

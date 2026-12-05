@@ -74,3 +74,8 @@ def clamp_int(value: int, low: int, high: int) -> int:
     if value > high:
         return high
     return value
+
+
+def cube(x: float) -> float:
+    """Return x cubed (x ** 3) for an int or a float."""
+    return x**3

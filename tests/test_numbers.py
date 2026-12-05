@@ -2,7 +2,7 @@ from enum import IntEnum
 
 import pytest
 
-from scratch.numbers import clamp_int, is_even, ordinal, percent, sign
+from scratch.numbers import clamp_int, cube, is_even, ordinal, percent, sign
 
 
 def test_is_even():
@@ -142,3 +142,13 @@ def test_clamp_int_docstring_examples():
     assert "low..high (both ends included)" in doc
     assert "clamp_int(5, 1, 2.0) raises TypeError" in doc
     assert "clamp_int(5, 10, 1) raises ValueError" in doc
+
+
+@pytest.mark.parametrize(
+    ("x", "expected"),
+    [(0, 0), (2, 8), (-3, -27), (1.5, 3.375), (-0.5, -0.125)],
+)
+def test_cube(x, expected):
+    result = cube(x)
+    assert result == expected
+    assert type(result) is type(x)

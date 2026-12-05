@@ -82,3 +82,12 @@ def snake_case(text: str) -> str:
     """
     kept = re.sub(r"[^\w\s-]", "", text.lower())
     return "_".join(word for word in re.split(r"[\s-]+", kept) if word)
+
+
+def count_vowels(text: str) -> int:
+    """Return the number of the letters a, e, i, o, u in text, ignoring case.
+
+    >>> count_vowels("Hello World")
+    3
+    """
+    return sum(1 for char in text.lower() if char in "aeiou")

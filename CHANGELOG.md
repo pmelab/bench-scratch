@@ -17,3 +17,4 @@
 - `title_case()` keeps the small words "a", "an", "and", "of" and "the" in lower case, except as the first word.
 - Add `cube(x)` (returns `x ** 3`) in `scratch.numbers`.
 - Note: `cube()` works on `int` and `float`.
+- Add `clamp_int()` in `scratch.numbers`.

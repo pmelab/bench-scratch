@@ -55,6 +55,20 @@ def test_reverse_words():
     assert reverse_words("") == ""
 
 
+def test_reverse_words_collapses_whitespace_between_words():
+    from scratch.text import reverse_words
+
+    assert reverse_words("a   b\t\nc") == "c b a"
+    assert reverse_words("a b  ") == "b a"
+
+
+def test_reverse_words_keeps_leading_spaces():
+    from scratch.text import reverse_words
+
+    assert reverse_words("  a   b c") == "  c b a"
+    assert reverse_words("    hello") == "    hello"
+
+
 def test_slugify():
     assert slugify("Hello, World!") == "hello-world"
     assert slugify("  Many   spaces -- and_dots... ") == "many-spaces-and-dots"

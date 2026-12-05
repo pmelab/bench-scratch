@@ -59,3 +59,12 @@ def word_counts(text: str | None) -> dict[str, int]:
         key = word.casefold()
         counts[key] = counts.get(key, 0) + 1
     return counts
+
+
+def kebab_case(text: str) -> str:
+    """Return the whitespace-separated words of text in lower case, joined by hyphens.
+
+    >>> kebab_case("Hello World")
+    'hello-world'
+    """
+    return "-".join(text.lower().split())

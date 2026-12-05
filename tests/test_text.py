@@ -1,6 +1,6 @@
 import pytest
 
-from scratch.text import slugify, title_case, truncate, word_count, word_counts
+from scratch.text import kebab_case, slugify, title_case, truncate, word_count, word_counts
 
 
 def test_word_count():
@@ -115,3 +115,10 @@ def test_word_counts_keeps_punctuation():
 
 def test_word_counts_keeps_first_appearance_order():
     assert list(word_counts("b a b")) == ["b", "a"]
+
+
+def test_kebab_case():
+    assert kebab_case("Hello World") == "hello-world"
+    assert kebab_case("  Many   SPACED\twords ") == "many-spaced-words"
+    assert kebab_case("single") == "single"
+    assert kebab_case("") == ""

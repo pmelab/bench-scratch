@@ -5,4 +5,4 @@ A throw-away project for end-to-end tests of the workbench workflows (pmelab/wor
 ## Helpers
 
 - `scratch.numbers`: `is_even`
-- `scratch.text`: `word_count`, `title_case`, `truncate`, `reverse_words`, `slugify`, `word_counts`
+- `scratch.text`: `word_count`, `title_case`, `truncate`, `reverse_words`, `slugify`, `word_counts`, `kebab_case`

@@ -29,17 +29,19 @@ def truncate(text: str, limit: int, *, ellipsis: str = "…") -> str:
 
 
 def reverse_words(text: str) -> str:
-    """Return the words of text in reverse order.
+    """Return the words of text in reverse order, joined by single spaces.
 
+    Leading spaces of text stay at the start of the result.
     Trailing sentence punctuation (".", "!" or "?") stays at the end of the result.
     """
+    indent = text[: len(text) - len(text.lstrip(" "))]
     words = text.split()
     if not words:
-        return ""
+        return indent
     last = words[-1].rstrip(".!?")
     punct = words[-1][len(last):]
     words[-1:] = [last] if last else []
-    return " ".join(reversed(words)) + punct
+    return indent + " ".join(reversed(words)) + punct
 
 
 def slugify(text: str, max_length: int | None = None) -> str:
@@ -68,3 +70,15 @@ def word_counts(text: str | None) -> dict[str, int]:
         key = word.casefold()
         counts[key] = counts.get(key, 0) + 1
     return counts
+
+
+def snake_case(text: str) -> str:
+    """Return text as lower-case words joined by "_".
+
+    Punctuation is dropped; runs of whitespace or "-" become one "_".
+
+    >>> snake_case("Hello World-Again!")
+    'hello_world_again'
+    """
+    kept = re.sub(r"[^\w\s-]", "", text.lower())
+    return "_".join(word for word in re.split(r"[\s-]+", kept) if word)

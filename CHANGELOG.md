@@ -7,4 +7,5 @@
 - Add percent() in scratch.numbers; a zero whole returns 0.0.
 - `slugify()` takes a `max_length` argument and cuts the slug at a hyphen boundary.
 - Add `word_counts()` in `scratch.text`.
+- Add `snake_case()` in `scratch.text`.
 - `reverse_words()` keeps trailing `.`, `!` or `?` at the end of the result.

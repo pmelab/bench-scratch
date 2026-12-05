@@ -1,6 +1,13 @@
 import pytest
 
-from scratch.text import slugify, title_case, truncate, word_count, word_counts
+from scratch.text import (
+    slugify,
+    snake_case,
+    title_case,
+    truncate,
+    word_count,
+    word_counts,
+)
 
 
 def test_word_count():
@@ -74,6 +81,20 @@ def test_reverse_words_moves_only_trailing_punctuation():
     assert reverse_words("hello, world") == "world hello,"
 
 
+def test_reverse_words_collapses_whitespace_between_words():
+    from scratch.text import reverse_words
+
+    assert reverse_words("a   b\t\nc") == "c b a"
+    assert reverse_words("a b  ") == "b a"
+
+
+def test_reverse_words_keeps_leading_spaces():
+    from scratch.text import reverse_words
+
+    assert reverse_words("  a   b c") == "  c b a"
+    assert reverse_words("    hello") == "    hello"
+
+
 def test_slugify():
     assert slugify("Hello, World!") == "hello-world"
     assert slugify("  Many   spaces -- and_dots... ") == "many-spaces-and-dots"
@@ -134,3 +155,21 @@ def test_word_counts_keeps_punctuation():
 
 def test_word_counts_keeps_first_appearance_order():
     assert list(word_counts("b a b")) == ["b", "a"]
+
+
+def test_snake_case_example():
+    assert snake_case("Hello World-Again!") == "hello_world_again"
+
+
+def test_snake_case_lower_cases_words():
+    assert snake_case("FooBar BAZ") == "foobar_baz"
+
+
+def test_snake_case_drops_punctuation():
+    assert snake_case("don't, stop.") == "dont_stop"
+    assert snake_case("!?") == ""
+
+
+def test_snake_case_collapses_whitespace_and_hyphen_runs():
+    assert snake_case("a  \t b--c - d") == "a_b_c_d"
+    assert snake_case("  -lead and trail-  ") == "lead_and_trail"

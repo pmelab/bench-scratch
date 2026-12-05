@@ -16,3 +16,4 @@
 - `title_case()` keeps words that are all upper case (such as "NASA") as they are.
 - `title_case()` keeps "a", "an", "and", "of" and "the" lower-case unless they are the first word.
 - Add `cube()` in `scratch.numbers`.
+- Note: `cube()` works on `int` and `float`.

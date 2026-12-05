@@ -156,3 +156,14 @@ def test_cube(x, expected):
     result = cube(x)
     assert result == expected
     assert type(result) is type(x)
+
+
+def test_mean():
+    import pytest
+    from scratch.numbers import mean
+    assert mean([1, 2, 3]) == 2.0
+    assert mean([2.5]) == 2.5
+    assert mean([-1, 1]) == 0.0
+    assert mean(x for x in [1, 3]) == 2.0
+    with pytest.raises(ValueError):
+        mean([])

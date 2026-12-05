@@ -1,5 +1,7 @@
 """Small number helpers."""
 
+from typing import Iterable
+
 
 def is_even(n: int) -> bool:  # type: ignore
     """Return True when n is divisible by 2."""
@@ -80,3 +82,19 @@ def clamp_int(value: int, low: int, high: int) -> int:
 def cube(x: float) -> float:
     """Return x cubed (x ** 3) for an int or a float."""
     return x**3
+
+
+def mean(values: Iterable[float]) -> float:
+    """Return the arithmetic mean of values.
+
+    Takes any iterable, generators included. An empty input raises
+    ValueError, like statistics.mean.
+    """
+    total = 0.0
+    count = 0
+    for v in values:
+        total += v
+        count += 1
+    if count == 0:
+        raise ValueError("mean() requires at least one value")
+    return total / count

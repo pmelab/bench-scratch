@@ -19,6 +19,13 @@ def test_title_case():
     assert title_case("hello world") == "Hello World"
 
 
+def test_title_case_keeps_all_upper_case_words():
+    assert title_case("the NASA api") == "The NASA Api"
+    assert title_case("API docs") == "API Docs"
+    assert title_case("use HTTP2 now") == "Use HTTP2 Now"
+    assert title_case("NASA") == "NASA"
+
+
 def test_truncate():
     assert truncate("abcdef", 4) == "abc…"
     assert truncate("abc", 4) == "abc"

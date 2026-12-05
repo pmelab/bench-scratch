@@ -14,3 +14,8 @@ def percent(part: float, whole: float) -> float:
     if whole == 0:
         return 0.0
     return round(part / whole * 100, 1)
+
+
+def lerp(a: float, b: float, t: float) -> float:
+    """Linearly interpolate from a to b by t; t is not clamped."""
+    return a + (b - a) * t

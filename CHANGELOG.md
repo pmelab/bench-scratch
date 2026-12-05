@@ -7,3 +7,4 @@
 - Add percent() in scratch.numbers; a zero whole returns 0.0.
 - `slugify()` takes a `max_length` argument and cuts the slug at a hyphen boundary.
 - Add `word_counts()` in `scratch.text`.
+- Add `lerp()` in `scratch.numbers`; `t` is not clamped.

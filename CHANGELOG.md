@@ -18,3 +18,4 @@
 - Add `cube(x)` (returns `x ** 3`) in `scratch.numbers`.
 - Note: `cube()` works on `int` and `float`.
 - Add `clamp_int()` in `scratch.numbers`.
+- Add `is_odd()` in `scratch.numbers`; same rules as `is_even()`.

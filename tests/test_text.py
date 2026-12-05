@@ -19,6 +19,22 @@ def test_title_case():
     assert title_case("hello world") == "Hello World"
 
 
+def test_title_case_keeps_small_words_lower_case():
+    assert title_case("the lord of the rings") == "The Lord of the Rings"
+    assert title_case("war and peace") == "War and Peace"
+    assert title_case("an apple a day") == "An Apple a Day"
+
+
+def test_title_case_capitalizes_small_first_word():
+    for word in ["a", "an", "and", "of", "the"]:
+        assert title_case(word) == word.capitalize()
+    assert title_case("  the end") == "  The End"
+
+
+def test_title_case_small_words_match_whole_words_only():
+    assert title_case("theory of andes") == "Theory of Andes"
+
+
 def test_truncate():
     assert truncate("abcdef", 4) == "abc…"
     assert truncate("abc", 4) == "abc"

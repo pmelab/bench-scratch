@@ -10,3 +10,4 @@
 - Add `snake_case()` in `scratch.text`.
 - `reverse_words()` keeps trailing `.`, `!` or `?` at the end of the result.
 - Add `ordinal()` in `scratch.numbers`; zero or a negative number raises `ValueError`; a non-`int` value such as `None` (or a `bool`) raises `TypeError`.
+- `title_case()` keeps "a", "an", "and", "of" and "the" lower-case unless they are the first word.

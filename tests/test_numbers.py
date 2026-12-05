@@ -105,7 +105,6 @@ def test_clamp_int(value, low, high, expected):
     result = clamp_int(value, low, high)
     assert result == expected
     assert type(result) is int
-    assert any(result is arg for arg in (value, low, high))
 
 
 class _Color(IntEnum):

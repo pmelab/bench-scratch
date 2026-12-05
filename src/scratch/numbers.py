@@ -69,11 +69,7 @@ def clamp_int(value: int, low: int, high: int) -> int:
             raise TypeError(f"{name} must be an int")
     if low > high:
         raise ValueError(f"low ({low}) must not be greater than high ({high})")
-    if value < low:
-        return low
-    if value > high:
-        return high
-    return value
+    return min(max(value, low), high)
 
 
 def cube(x: float) -> float:

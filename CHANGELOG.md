@@ -14,6 +14,6 @@
 - Add `count_vowels()` in `scratch.text`.
 - Document the release process in `CHANGELOG.md`.
 - `title_case()` keeps words that are all upper case (such as "NASA") as they are.
-- `title_case()` keeps "a", "an", "and", "of" and "the" lower-case unless they are the first word.
-- Add `cube()` in `scratch.numbers`.
+- `title_case()` keeps the small words "a", "an", "and", "of" and "the" in lower case, except as the first word.
+- Add `cube(x)` (returns `x ** 3`) in `scratch.numbers`.
 - Note: `cube()` works on `int` and `float`.

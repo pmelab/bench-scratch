@@ -62,6 +62,25 @@ def test_reverse_words():
     assert reverse_words("") == ""
 
 
+def test_reverse_words_keeps_trailing_punctuation():
+    from scratch.text import reverse_words
+
+    assert reverse_words("hello big world!") == "world big hello!"
+    assert reverse_words("hello world.") == "world hello."
+    assert reverse_words("is it you?") == "you it is?"
+    assert reverse_words("hello.") == "hello."
+    assert reverse_words("wait what?!") == "what wait?!"
+    assert reverse_words("hello world !") == "world hello!"
+    assert reverse_words("!") == "!"
+
+
+def test_reverse_words_moves_only_trailing_punctuation():
+    from scratch.text import reverse_words
+
+    assert reverse_words("Hi. you there") == "there you Hi."
+    assert reverse_words("hello, world") == "world hello,"
+
+
 def test_reverse_words_collapses_whitespace_between_words():
     from scratch.text import reverse_words
 

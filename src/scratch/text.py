@@ -32,9 +32,16 @@ def reverse_words(text: str) -> str:
     """Return the words of text in reverse order, joined by single spaces.
 
     Leading spaces of text stay at the start of the result.
+    Trailing sentence punctuation (".", "!" or "?") stays at the end of the result.
     """
     indent = text[: len(text) - len(text.lstrip(" "))]
-    return indent + " ".join(reversed(text.split()))
+    words = text.split()
+    if not words:
+        return indent
+    last = words[-1].rstrip(".!?")
+    punct = words[-1][len(last):]
+    words[-1:] = [last] if last else []
+    return indent + " ".join(reversed(words)) + punct
 
 
 def slugify(text: str, max_length: int | None = None) -> str:

@@ -59,3 +59,15 @@ def word_counts(text: str | None) -> dict[str, int]:
         key = word.casefold()
         counts[key] = counts.get(key, 0) + 1
     return counts
+
+
+def snake_case(text: str) -> str:
+    """Return text as lower-case words joined by "_".
+
+    Punctuation is dropped; runs of whitespace or "-" become one "_".
+
+    >>> snake_case("Hello World-Again!")
+    'hello_world_again'
+    """
+    kept = re.sub(r"[^\w\s-]", "", text.lower())
+    return "_".join(word for word in re.split(r"[\s-]+", kept) if word)

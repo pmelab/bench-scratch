@@ -10,3 +10,7 @@ A throw-away project for end-to-end tests of the workbench workflows (pmelab/wor
 <!-- bot note: sign() reviewed in E2E campaign 3 -->
 
 Run the tests with `uvx pytest -q`.
+
+## License
+
+MIT.

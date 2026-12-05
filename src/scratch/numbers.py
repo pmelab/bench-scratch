@@ -8,6 +8,11 @@ def is_even(n: int) -> bool:  # type: ignore
     return n % 2 == 0
 
 
+def is_odd(n: int) -> bool:
+    """Return True when n is not divisible by 2. Same rules as is_even()."""
+    return not is_even(n)
+
+
 def percent(part: float, whole: float) -> float:
     """Return part as a percentage of whole, rounded to one decimal.
 

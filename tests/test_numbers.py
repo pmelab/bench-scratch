@@ -2,7 +2,7 @@ from enum import IntEnum
 
 import pytest
 
-from scratch.numbers import clamp_int, cube, is_even, ordinal, percent, sign
+from scratch.numbers import clamp_int, cube, is_even, is_odd, ordinal, percent, sign
 
 
 def test_is_even():
@@ -11,6 +11,11 @@ def test_is_even():
     assert is_even(-4)
     assert not is_even(1)
     assert not is_even(-3)
+
+
+@pytest.mark.parametrize("n", [-4, -3, -1, 0, 1, 2, 3, 7, 10])
+def test_is_odd(n):
+    assert is_odd(n) is (n in (-3, -1, 1, 3, 7))
 
 
 def test_percent():

@@ -9,7 +9,13 @@ def word_count(text: str) -> int:
 
 
 def title_case(text: str) -> str:
-    """Return text with the first letter of each word in upper case."""
+    """Return text with the first letter of each word in upper case.
+
+    A word that is all upper case (an acronym such as "NASA") stays as it is.
+
+    >>> title_case("the NASA api")
+    'The NASA Api'
+    """
     return " ".join(word[:1].upper() + word[1:] for word in text.split(" "))
 
 

@@ -12,3 +12,4 @@
 - Add `ordinal()` in `scratch.numbers`; zero or a negative number raises `ValueError`; a non-`int` value such as `None` (or a `bool`) raises `TypeError`.
 - Add `count_vowels()` in `scratch.text`.
 - Document the release process in `CHANGELOG.md`.
+- `title_case()` keeps words that are all upper case (such as "NASA") as they are.

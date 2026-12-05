@@ -1,6 +1,7 @@
 import pytest
 
 from scratch.text import (
+    count_vowels,
     slugify,
     snake_case,
     title_case,
@@ -180,3 +181,17 @@ def test_snake_case_drops_punctuation():
 def test_snake_case_collapses_whitespace_and_hyphen_runs():
     assert snake_case("a  \t b--c - d") == "a_b_c_d"
     assert snake_case("  -lead and trail-  ") == "lead_and_trail"
+
+
+def test_count_vowels_example():
+    assert count_vowels("Hello World") == 3
+
+
+def test_count_vowels_ignores_case():
+    assert count_vowels("AEIOU aeiou") == 10
+
+
+def test_count_vowels_counts_only_aeiou():
+    assert count_vowels("rhythm y Y") == 0
+    assert count_vowels("") == 0
+    assert count_vowels("äé 123!") == 0

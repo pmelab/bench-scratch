@@ -1,6 +1,6 @@
 import pytest
 
-from scratch.numbers import is_even, ordinal, percent, sign
+from scratch.numbers import cube, is_even, ordinal, percent, sign
 
 
 def test_is_even():
@@ -84,3 +84,13 @@ def test_sign_rejects_nan():
 def test_sign_rejects_non_number(x):
     with pytest.raises(TypeError):
         sign(x)
+
+
+@pytest.mark.parametrize(
+    ("x", "expected"),
+    [(0, 0), (2, 8), (-3, -27), (1.5, 3.375), (-0.5, -0.125)],
+)
+def test_cube(x, expected):
+    result = cube(x)
+    assert result == expected
+    assert type(result) is type(x)

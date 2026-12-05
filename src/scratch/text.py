@@ -29,8 +29,12 @@ def truncate(text: str, limit: int, *, ellipsis: str = "…") -> str:
 
 
 def reverse_words(text: str) -> str:
-    """Return the words of text in reverse order."""
-    return " ".join(reversed(text.split()))
+    """Return the words of text in reverse order, joined by single spaces.
+
+    Leading spaces of text stay at the start of the result.
+    """
+    indent = text[: len(text) - len(text.lstrip(" "))]
+    return indent + " ".join(reversed(text.split()))
 
 
 def slugify(text: str, max_length: int | None = None) -> str:

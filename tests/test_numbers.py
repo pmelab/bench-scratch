@@ -25,7 +25,6 @@ def test_percent_of_zero_whole_is_zero():
 
 
 def test_ordinal():
-    assert ordinal(0) == "0th"
     assert ordinal(1) == "1st"
     assert ordinal(2) == "2nd"
     assert ordinal(3) == "3rd"
@@ -39,8 +38,16 @@ def test_ordinal():
     assert ordinal(101) == "101st"
     assert ordinal(111) == "111th"
     assert ordinal(112) == "112th"
+    assert ordinal(113) == "113th"
 
 
-def test_ordinal_rejects_negative():
+@pytest.mark.parametrize("n", [0, -1])
+def test_ordinal_rejects_non_positive(n):
     with pytest.raises(ValueError):
-        ordinal(-1)
+        ordinal(n)
+
+
+@pytest.mark.parametrize("n", [None, "", True, False, 1.0])
+def test_ordinal_rejects_non_int(n):
+    with pytest.raises(TypeError):
+        ordinal(n)

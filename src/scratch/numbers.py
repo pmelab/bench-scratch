@@ -19,10 +19,12 @@ def percent(part: float, whole: float) -> float:
 def ordinal(n: int) -> str:
     """Return n with its English ordinal suffix, e.g. 1 -> "1st", 11 -> "11th".
 
-    Raises ValueError for negative n.
+    Raises TypeError if n is not an int (bool included) and ValueError if n < 1.
     """
-    if n < 0:
-        raise ValueError(f"ordinal() requires a non-negative integer, got {n}")
+    if type(n) is not int:
+        raise TypeError("n must be an int")
+    if n < 1:
+        raise ValueError(f"ordinal() requires a positive integer, got {n}")
     if n % 100 in (11, 12, 13):
         suffix = "th"
     else:

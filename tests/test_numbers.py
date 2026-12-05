@@ -1,4 +1,6 @@
-from scratch.numbers import is_even, percent
+import pytest
+
+from scratch.numbers import is_even, ordinal, percent
 
 
 def test_is_even():
@@ -20,3 +22,25 @@ def test_percent():
 def test_percent_of_zero_whole_is_zero():
     assert percent(1, 0) == 0.0
     assert percent(0, 0) == 0.0
+
+
+def test_ordinal():
+    assert ordinal(0) == "0th"
+    assert ordinal(1) == "1st"
+    assert ordinal(2) == "2nd"
+    assert ordinal(3) == "3rd"
+    assert ordinal(4) == "4th"
+    assert ordinal(11) == "11th"
+    assert ordinal(12) == "12th"
+    assert ordinal(13) == "13th"
+    assert ordinal(21) == "21st"
+    assert ordinal(22) == "22nd"
+    assert ordinal(23) == "23rd"
+    assert ordinal(101) == "101st"
+    assert ordinal(111) == "111th"
+    assert ordinal(112) == "112th"
+
+
+def test_ordinal_rejects_negative():
+    with pytest.raises(ValueError):
+        ordinal(-1)

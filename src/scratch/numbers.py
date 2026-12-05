@@ -51,3 +51,26 @@ def sign(x: float) -> int:
     if x > 0:
         return 1
     return 0
+
+
+def clamp_int(value: int, low: int, high: int) -> int:
+    """Return value limited to the range low..high (both ends included).
+
+    Raises TypeError if value, low or high is not an int (bool and int
+    subclasses included) and ValueError if low > high. The type check comes
+    first, so a bad type always raises TypeError.
+
+    Examples: clamp_int(5, 1, 10) -> 5, clamp_int(42, 1, 10) -> 10,
+    clamp_int(5, 1, 2.0) raises TypeError, clamp_int(5, 10, 1) raises
+    ValueError.
+    """
+    for name, arg in (("value", value), ("low", low), ("high", high)):
+        if type(arg) is not int:
+            raise TypeError(f"{name} must be an int")
+    if low > high:
+        raise ValueError(f"low ({low}) must not be greater than high ({high})")
+    if value < low:
+        return low
+    if value > high:
+        return high
+    return value

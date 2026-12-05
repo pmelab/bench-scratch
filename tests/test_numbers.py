@@ -1,6 +1,8 @@
+from enum import IntEnum
+
 import pytest
 
-from scratch.numbers import is_even, ordinal, percent, sign
+from scratch.numbers import clamp_int, is_even, ordinal, percent, sign
 
 
 def test_is_even():
@@ -84,3 +86,59 @@ def test_sign_rejects_nan():
 def test_sign_rejects_non_number(x):
     with pytest.raises(TypeError):
         sign(x)
+
+
+@pytest.mark.parametrize(
+    ("value", "low", "high", "expected"),
+    [
+        (5, 1, 10, 5),  # inside the range
+        (-3, 1, 10, 1),  # below the range
+        (42, 1, 10, 10),  # above the range
+        (1, 1, 10, 1),  # low end included
+        (10, 1, 10, 10),  # high end included
+        (7, 3, 3, 3),  # low == high
+        (0, -10, -5, -5),  # negative range
+        (-20, -10, -5, -10),
+    ],
+)
+def test_clamp_int(value, low, high, expected):
+    result = clamp_int(value, low, high)
+    assert result == expected
+    assert type(result) is int
+    assert any(result is arg for arg in (value, low, high))
+
+
+class _Color(IntEnum):
+    RED = 1
+
+
+class _MyInt(int):
+    pass
+
+
+@pytest.mark.parametrize("bad", [True, False, 1.0, None, "1", _Color.RED, _MyInt(1)])
+@pytest.mark.parametrize("position", ["value", "low", "high"])
+def test_clamp_int_rejects_non_int(bad, position):
+    args = {"value": 5, "low": 1, "high": 10}
+    args[position] = bad
+    with pytest.raises(TypeError, match=f"^{position} must be an int$"):
+        clamp_int(**args)
+
+
+def test_clamp_int_rejects_low_greater_than_high():
+    with pytest.raises(
+        ValueError, match=r"^low \(10\) must not be greater than high \(1\)$"
+    ):
+        clamp_int(5, 10, 1)
+
+
+def test_clamp_int_checks_types_before_range():
+    with pytest.raises(TypeError, match="^high must be an int$"):
+        clamp_int(5, 10, 1.0)
+
+
+def test_clamp_int_docstring_examples():
+    doc = " ".join(clamp_int.__doc__.split())
+    assert "low..high (both ends included)" in doc
+    assert "clamp_int(5, 1, 2.0) raises TypeError" in doc
+    assert "clamp_int(5, 10, 1) raises ValueError" in doc

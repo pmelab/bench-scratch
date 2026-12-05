@@ -15,3 +15,4 @@
 - Document the release process in `CHANGELOG.md`.
 - `title_case()` keeps words that are all upper case (such as "NASA") as they are.
 - `title_case()` keeps "a", "an", "and", "of" and "the" lower-case unless they are the first word.
+- Add `clamp_int()` in `scratch.numbers`; a non-`int` argument (also `bool` or `float`) raises `TypeError`; `low > high` raises `ValueError`.

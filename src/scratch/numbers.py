@@ -30,3 +30,20 @@ def ordinal(n: int) -> str:
     else:
         suffix = {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
     return f"{n}{suffix}"
+
+
+def sign(x: float) -> int:
+    """Return -1 for a negative number, 0 for zero and 1 for a positive number.
+
+    -0.0 counts as zero. Infinity counts as a normal number: inf -> 1, -inf -> -1.
+    NaN raises ValueError. There is no type check: int and float (and so bool)
+    work; a non-number such as None or "" raises Python's own TypeError from the
+    comparison and never returns 0.
+    """
+    if x != x:
+        raise ValueError("sign() is undefined for NaN")
+    if x < 0:
+        return -1
+    if x > 0:
+        return 1
+    return 0

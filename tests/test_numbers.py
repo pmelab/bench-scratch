@@ -1,6 +1,6 @@
 import pytest
 
-from scratch.numbers import is_even, ordinal, percent
+from scratch.numbers import is_even, ordinal, percent, sign
 
 
 def test_is_even():
@@ -51,3 +51,36 @@ def test_ordinal_rejects_non_positive(n):
 def test_ordinal_rejects_non_int(n):
     with pytest.raises(TypeError):
         ordinal(n)
+
+
+@pytest.mark.parametrize(
+    ("x", "expected"),
+    [
+        (-5, -1),
+        (-0.5, -1),
+        (0, 0),
+        (0.0, 0),
+        (-0.0, 0),
+        (0.5, 1),
+        (7, 1),
+        (float("inf"), 1),
+        (float("-inf"), -1),
+        (True, 1),
+        (False, 0),
+    ],
+)
+def test_sign(x, expected):
+    result = sign(x)
+    assert result == expected
+    assert type(result) is int
+
+
+def test_sign_rejects_nan():
+    with pytest.raises(ValueError):
+        sign(float("nan"))
+
+
+@pytest.mark.parametrize("x", [None, "", "1"])
+def test_sign_rejects_non_number(x):
+    with pytest.raises(TypeError):
+        sign(x)

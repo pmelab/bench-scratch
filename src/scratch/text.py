@@ -29,8 +29,17 @@ def truncate(text: str, limit: int, *, ellipsis: str = "…") -> str:
 
 
 def reverse_words(text: str) -> str:
-    """Return the words of text in reverse order."""
-    return " ".join(reversed(text.split()))
+    """Return the words of text in reverse order.
+
+    Trailing sentence punctuation (".", "!" or "?") stays at the end of the result.
+    """
+    words = text.split()
+    if not words:
+        return ""
+    last = words[-1].rstrip(".!?")
+    punct = words[-1][len(last):]
+    words[-1:] = [last] if last else []
+    return " ".join(reversed(words)) + punct
 
 
 def slugify(text: str, max_length: int | None = None) -> str:

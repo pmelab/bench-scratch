@@ -8,15 +8,27 @@ def word_count(text: str) -> int:
     return len(text.split())
 
 
+SMALL_WORDS = frozenset({"a", "an", "and", "of", "the"})
+
+
 def title_case(text: str) -> str:
     """Return text with the first letter of each word in upper case.
 
-    A word that is all upper case (an acronym such as "NASA") stays as it is.
+    The small words "a", "an", "and", "of" and "the" stay lower-case,
+    unless they are the first word. A word that is all upper case (an
+    acronym such as "NASA") stays as it is.
 
+    >>> title_case("the lord of the rings")
+    'The Lord of the Rings'
     >>> title_case("the NASA api")
     'The NASA Api'
     """
-    return " ".join(word[:1].upper() + word[1:] for word in text.split(" "))
+    words = text.split(" ")
+    first = next((i for i, word in enumerate(words) if word), 0)
+    return " ".join(
+        word if i != first and word in SMALL_WORDS else word[:1].upper() + word[1:]
+        for i, word in enumerate(words)
+    )
 
 
 def truncate(text: str, limit: int, *, ellipsis: str = "…") -> str:

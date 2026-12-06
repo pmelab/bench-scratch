@@ -303,3 +303,11 @@ def test_variance_non_number_raises_type_error(xs):
     from scratch.numbers import variance
     with pytest.raises(TypeError):
         variance(xs)
+
+
+def test_mode():
+    from scratch.numbers import mode
+    assert mode([1, 2, 2, 3]) == 2
+    assert mode([5]) == 5
+    with pytest.raises(ValueError):
+        mode([])

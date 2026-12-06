@@ -251,3 +251,11 @@ def test_percentile_checks_p_type_before_values():
     from scratch.numbers import percentile
     with pytest.raises(TypeError, match="^p must be an int or a float$"):
         percentile([], True)
+
+
+def test_mode():
+    from scratch.numbers import mode
+    assert mode([1, 2, 2, 3]) == 2
+    assert mode([5]) == 5
+    with pytest.raises(ValueError):
+        mode([])

@@ -154,4 +154,6 @@ def mode(values):
     counts = {}
     for v in values:
         counts[v] = counts.get(v, 0) + 1
+    if not counts:
+        raise ValueError("mode() requires at least one value")
     return max(counts, key=counts.get)

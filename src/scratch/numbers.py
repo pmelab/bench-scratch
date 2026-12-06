@@ -147,3 +147,11 @@ def percentile(values: Iterable[float], p: float) -> float:
     lo = math.floor(rank)
     hi = math.ceil(rank)
     return float(s[lo] + (s[hi] - s[lo]) * (rank - lo))
+
+
+def mode(values):
+    """Return the most common value."""
+    counts = {}
+    for v in values:
+        counts[v] = counts.get(v, 0) + 1
+    return max(counts, key=counts.get)

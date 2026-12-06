@@ -1,5 +1,6 @@
 """Small number helpers."""
 
+import math
 from typing import Iterable
 
 
@@ -98,3 +99,32 @@ def mean(values: Iterable[float]) -> float:
     if count == 0:
         raise ValueError("mean() requires at least one value")
     return total / count
+
+
+def percentile(values: Iterable[float], p: float) -> float:
+    """Return the p-th percentile of values, with p from 0 to 100.
+
+    Method: linear interpolation between the two nearest ranks (the default
+    of numpy.percentile, the same as Excel PERCENTILE.INC). The values are
+    sorted into s; rank = p / 100 * (n - 1); the result is
+    s[floor(rank)] + (s[ceil(rank)] - s[floor(rank)]) * (rank - floor(rank)).
+    So p=0 gives the minimum, p=100 the maximum and p=50 the median.
+
+    Takes any iterable, generators included; the input is not changed. The
+    result is always a float.
+
+    Raises ValueError for an empty input, a p outside 0..100, a NaN p or a
+    NaN in values. There is no type check: a non-number raises Python's own
+    TypeError.
+    """
+    if not 0 <= p <= 100:
+        raise ValueError(f"p must be in 0..100, got {p}")
+    s = sorted(values)
+    if not s:
+        raise ValueError("percentile() requires at least one value")
+    if any(v != v for v in s):
+        raise ValueError("percentile() is undefined for NaN values")
+    rank = p / 100 * (len(s) - 1)
+    lo = math.floor(rank)
+    hi = math.ceil(rank)
+    return float(s[lo] + (s[hi] - s[lo]) * (rank - lo))

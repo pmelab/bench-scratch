@@ -167,3 +167,66 @@ def test_mean():
     assert mean(x for x in [1, 3]) == 2.0
     with pytest.raises(ValueError):
         mean([])
+
+
+def test_percentile_interpolates_linearly():
+    from scratch.numbers import percentile
+    assert percentile([1, 2, 3, 4], 25) == 1.75
+    assert percentile([1, 2, 3, 4], 50) == 2.5
+    assert percentile([1, 2, 3, 4], 75) == 3.25
+
+
+def test_percentile_ends_are_min_and_max():
+    from scratch.numbers import percentile
+    xs = [5, -2.5, 9, 0, 3]
+    assert percentile(xs, 0) == min(xs)
+    assert percentile(xs, 100) == max(xs)
+
+
+@pytest.mark.parametrize("p", [0, 25, 37.5, 50, 100])
+def test_percentile_single_value_is_that_value_as_float(p):
+    from scratch.numbers import percentile
+    result = percentile([7], p)
+    assert result == 7.0
+    assert type(result) is float
+
+
+def test_percentile_returns_float_for_whole_int_result():
+    from scratch.numbers import percentile
+    result = percentile([1, 2, 3], 50)
+    assert result == 2.0
+    assert type(result) is float
+
+
+def test_percentile_ignores_input_order_and_keeps_input():
+    from scratch.numbers import percentile
+    xs = [4, 1, 3, 2]
+    assert percentile(xs, 25) == percentile([1, 2, 3, 4], 25) == 1.75
+    assert xs == [4, 1, 3, 2]
+
+
+def test_percentile_accepts_generator():
+    from scratch.numbers import percentile
+    assert percentile((x for x in [4, 1, 3, 2]), 50) == 2.5
+
+
+def test_percentile_empty_raises():
+    from scratch.numbers import percentile
+    with pytest.raises(ValueError):
+        percentile([], 50)
+
+
+@pytest.mark.parametrize("p", [-0.001, -1, 100.001, 101])
+def test_percentile_p_out_of_range_raises(p):
+    from scratch.numbers import percentile
+    with pytest.raises(ValueError):
+        percentile([1, 2, 3], p)
+
+
+def test_percentile_nan_raises():
+    from scratch.numbers import percentile
+    nan = float("nan")
+    with pytest.raises(ValueError):
+        percentile([1, nan, 3], 50)
+    with pytest.raises(ValueError):
+        percentile([1, 2, 3], nan)

@@ -20,3 +20,4 @@
 - Add `clamp_int()` in `scratch.numbers`.
 - Add `is_odd()` in `scratch.numbers`; same rules as `is_even()`.
 - Add mean() in scratch.numbers; an empty input raises ValueError.
+- Add `median()` in `scratch.numbers`.

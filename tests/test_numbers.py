@@ -169,6 +169,14 @@ def test_mean():
         mean([])
 
 
+def test_median():
+    from scratch.numbers import median
+    assert median([3, 1, 2]) == 2
+    assert median([1, 2, 3, 4]) == 2.5
+    with pytest.raises(ValueError):
+        median([])
+
+
 def test_percentile_interpolates_linearly():
     from scratch.numbers import percentile
     assert percentile([1, 2, 3, 4], 25) == 1.75

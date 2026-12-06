@@ -101,6 +101,21 @@ def mean(values: Iterable[float]) -> float:
     return total / count
 
 
+def median(values: Iterable[float]) -> float:
+    """Return the median of values.
+
+    For an even number of values, return the mean of the two middle values.
+    An empty input raises ValueError, like mean().
+    """
+    s = sorted(values)
+    n = len(s)
+    if n == 0:
+        raise ValueError("median() requires at least one value")
+    if n % 2:
+        return s[n // 2]
+    return (s[n // 2 - 1] + s[n // 2]) / 2
+
+
 def percentile(values: Iterable[float], p: float) -> float:
     """Return the p-th percentile of values, with p from 0 to 100.
 

@@ -21,3 +21,4 @@
 - Add `is_odd()` in `scratch.numbers`; same rules as `is_even()`.
 - Add mean() in scratch.numbers; an empty input raises ValueError.
 - Add `median()` in `scratch.numbers`.
+- Add `percentile()` in `scratch.numbers`; linear interpolation; an empty input or a `p` outside 0–100 raises `ValueError`; a bool or non-number `p` raises `TypeError`.

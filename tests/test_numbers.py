@@ -238,3 +238,16 @@ def test_percentile_nan_raises():
         percentile([1, nan, 3], 50)
     with pytest.raises(ValueError):
         percentile([1, 2, 3], nan)
+
+
+@pytest.mark.parametrize("p", [True, False, None, "50", [50], 1j])
+def test_percentile_rejects_bool_and_non_number_p(p):
+    from scratch.numbers import percentile
+    with pytest.raises(TypeError, match="^p must be an int or a float$"):
+        percentile([1, 2], p)
+
+
+def test_percentile_checks_p_type_before_values():
+    from scratch.numbers import percentile
+    with pytest.raises(TypeError, match="^p must be an int or a float$"):
+        percentile([], True)

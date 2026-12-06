@@ -128,10 +128,14 @@ def percentile(values: Iterable[float], p: float) -> float:
     Takes any iterable, generators included; the input is not changed. The
     result is always a float.
 
-    Raises ValueError for an empty input, a p outside 0..100, a NaN p or a
-    NaN in values. There is no type check: a non-number raises Python's own
-    TypeError.
+    Raises TypeError if p is not an int or a float (bool included), like
+    clamp_int(). The type check comes first, so a bad p always raises
+    TypeError. Raises ValueError for an empty input, a p outside 0..100, a
+    NaN p or a NaN in values. There is no type check on values: a non-number
+    there raises Python's own TypeError.
     """
+    if isinstance(p, bool) or not isinstance(p, (int, float)):
+        raise TypeError("p must be an int or a float")
     if not 0 <= p <= 100:
         raise ValueError(f"p must be in 0..100, got {p}")
     s = sorted(values)

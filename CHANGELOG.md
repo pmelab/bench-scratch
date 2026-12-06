@@ -22,3 +22,4 @@
 - Add mean() in scratch.numbers; an empty input raises ValueError.
 - Add `median()` in `scratch.numbers`.
 - Add `percentile()` in `scratch.numbers`; linear interpolation; an empty input or a `p` outside 0–100 raises `ValueError`; a bool or non-number `p` raises `TypeError`.
+- Add `variance()` in `scratch.numbers`; population variance; an empty input or a NaN value raises `ValueError`.

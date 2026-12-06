@@ -149,6 +149,29 @@ def percentile(values: Iterable[float], p: float) -> float:
     return float(s[lo] + (s[hi] - s[lo]) * (rank - lo))
 
 
+def variance(values: Iterable[float]) -> float:
+    """Return the population variance of values.
+
+    Population variance divides by n, not n - 1:
+    sum((x - m) ** 2 for x in values) / n, with m the mean and n the count.
+    A single value gives 0.0.
+
+    Takes any iterable, generators included; the input is not changed. The
+    result is always a float.
+
+    Raises ValueError for an empty input or a NaN in values. There is no type
+    check on values: a non-number there raises Python's own TypeError.
+    """
+    xs = list(values)
+    n = len(xs)
+    if n == 0:
+        raise ValueError("variance() requires at least one value")
+    if any(v != v for v in xs):
+        raise ValueError("variance() is undefined for NaN values")
+    m = sum(xs) / n
+    return float(sum((x - m) ** 2 for x in xs) / n)
+
+
 def mode(values):
     """Return the most common value."""
     counts = {}

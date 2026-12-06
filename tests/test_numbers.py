@@ -253,6 +253,58 @@ def test_percentile_checks_p_type_before_values():
         percentile([], True)
 
 
+def test_variance_is_population_variance():
+    from scratch.numbers import variance
+    assert variance([1, 2, 3, 4]) == 1.25
+    assert variance([2, 4, 4, 4, 5, 5, 7, 9]) == 4.0
+
+
+@pytest.mark.parametrize("xs", [[5], [7, 7, 7]])
+def test_variance_without_spread_is_zero(xs):
+    from scratch.numbers import variance
+    result = variance(xs)
+    assert result == 0.0
+    assert type(result) is float
+
+
+def test_variance_returns_float_for_int_input():
+    from scratch.numbers import variance
+    result = variance([2, 4, 4, 4, 5, 5, 7, 9])
+    assert type(result) is float
+
+
+def test_variance_accepts_generator():
+    from scratch.numbers import variance
+    xs = [2, 4, 4, 4, 5, 5, 7, 9]
+    assert variance(x for x in xs) == variance(xs) == 4.0
+
+
+def test_variance_keeps_input():
+    from scratch.numbers import variance
+    xs = [4, 1, 3, 2]
+    variance(xs)
+    assert xs == [4, 1, 3, 2]
+
+
+def test_variance_empty_raises():
+    from scratch.numbers import variance
+    with pytest.raises(ValueError):
+        variance([])
+
+
+def test_variance_nan_raises():
+    from scratch.numbers import variance
+    with pytest.raises(ValueError):
+        variance([1, float("nan"), 3])
+
+
+@pytest.mark.parametrize("xs", [[1, None], [1, "2"], ["a"]])
+def test_variance_non_number_raises_type_error(xs):
+    from scratch.numbers import variance
+    with pytest.raises(TypeError):
+        variance(xs)
+
+
 def test_mode():
     from scratch.numbers import mode
     assert mode([1, 2, 2, 3]) == 2

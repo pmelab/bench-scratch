@@ -1,6 +1,8 @@
 """Small number helpers."""
 
+import argparse
 import math
+import sys
 from typing import Iterable
 
 
@@ -180,3 +182,63 @@ def mode(values):
     if not counts:
         raise ValueError("mode() requires at least one value")
     return max(counts, key=counts.get)
+
+
+class _UsageError(Exception):
+    """Bad command-line input; main() reports it and returns 2."""
+
+
+class _ArgumentParser(argparse.ArgumentParser):
+    def error(self, message):
+        raise _UsageError(message)
+
+
+def _finite_float(text: str) -> float:
+    try:
+        x = float(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not a number: {text!r}") from None
+    if not math.isfinite(x):
+        raise argparse.ArgumentTypeError(f"not a finite number: {text!r}")
+    return x
+
+
+def main(argv=None) -> int:
+    """Run the command line: python -m scratch.numbers <function> <numbers...>.
+
+    Print the result on stdout and return 0. For bad input, print one line
+    "scratch.numbers: error: <message>" on stderr and return 2.
+    """
+    parser = _ArgumentParser(
+        prog="scratch.numbers",
+        description="Compute mean, median or percentile of numbers.",
+    )
+    parser.add_argument("function", choices=["mean", "median", "percentile"])
+    parser.add_argument("numbers", nargs="+", type=_finite_float)
+    parser.add_argument(
+        "--p", type=_finite_float, help="percentile from 0 to 100 (percentile only)"
+    )
+    try:
+        try:
+            args = parser.parse_intermixed_args(argv)
+        except SystemExit as e:  # --help
+            return e.code if isinstance(e.code, int) else 0
+        if args.function == "percentile":
+            if args.p is None:
+                raise _UsageError("percentile requires --p")
+            result = percentile(args.numbers, args.p)
+        elif args.p is not None:
+            raise _UsageError(f"--p is only valid for percentile, not {args.function}")
+        elif args.function == "mean":
+            result = mean(args.numbers)
+        else:
+            result = median(args.numbers)
+    except (_UsageError, ValueError, TypeError) as e:
+        print(f"scratch.numbers: error: {e}", file=sys.stderr)
+        return 2
+    print(result)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

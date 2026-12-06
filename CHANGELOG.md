@@ -24,4 +24,5 @@
 - Add `percentile()` in `scratch.numbers`; linear interpolation; an empty input or a `p` outside 0–100 raises `ValueError`; a bool or non-number `p` raises `TypeError`.
 - Add `variance()` in `scratch.numbers`; population variance; an empty input or a NaN value raises `ValueError`.
 - Add `mode()` in `scratch.numbers`.
+- Note: `mode()` returns the first value seen when there is a tie.
 - Add a command line: `python -m scratch.numbers mean|median|percentile --p P <numbers…>`; bad input prints one error line on stderr and exits with 2.

@@ -100,7 +100,16 @@ def mean(values: Iterable[float]) -> float:
     return total / count
 
 
-def median(values):
-    """Return the median of values."""
+def median(values: Iterable[float]) -> float:
+    """Return the median of values.
+
+    For an even number of values, return the mean of the two middle values.
+    An empty input raises ValueError, like mean().
+    """
     s = sorted(values)
-    return s[len(s) // 2]
+    n = len(s)
+    if n == 0:
+        raise ValueError("median() requires at least one value")
+    if n % 2:
+        return s[n // 2]
+    return (s[n // 2 - 1] + s[n // 2]) / 2

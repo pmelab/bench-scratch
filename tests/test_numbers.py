@@ -167,3 +167,11 @@ def test_mean():
     assert mean(x for x in [1, 3]) == 2.0
     with pytest.raises(ValueError):
         mean([])
+
+
+def test_median():
+    from scratch.numbers import median
+    assert median([3, 1, 2]) == 2
+    assert median([1, 2, 3, 4]) == 2.5
+    with pytest.raises(ValueError):
+        median([])

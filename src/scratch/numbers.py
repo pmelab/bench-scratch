@@ -98,3 +98,9 @@ def mean(values: Iterable[float]) -> float:
     if count == 0:
         raise ValueError("mean() requires at least one value")
     return total / count
+
+
+def median(values):
+    """Return the median of values."""
+    s = sorted(values)
+    return s[len(s) // 2]
